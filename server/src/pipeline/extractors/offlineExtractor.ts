@@ -118,7 +118,10 @@ export function extractOffline(text: string): ExtractionResult {
       const match = numbers.find((n) => Math.abs(n.startWordIndex - workerHit.index) <= 2 || Math.abs(n.endWordIndex - workerHit.index) <= 2);
       if (match) {
         workersCount = match.value;
-        continue;
+        // Remove the consumed number but keep processing the rest of the
+        // clause -- a worker count and a material line can share one
+        // comma-free clause (e.g. "12 mazdoor aaj, 40 bags cement used").
+        numbers.splice(numbers.indexOf(match), 1);
       }
     }
 

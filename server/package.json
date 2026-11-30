@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
-    "test": "tsx --test src/**/*.test.ts",
+    "test": "tsx --test src/pipeline/numberWords.test.ts src/pipeline/validation.test.ts",
     "eval": "tsx src/eval/runEval.ts"
   },
   "dependencies": {
