@@ -24,7 +24,7 @@ const DEFAULT_MODEL: Record<string, string> = {
   // see README "Free LLM options" for signup links. Defaults picked for
   // low latency / low cost on a small JSON-extraction task, not top quality.
   groq: "llama-3.1-8b-instant",
-  gemini: "gemini-2.0-flash",
+  gemini: "gemini-3.8-flash",
 };
 
 export function loadLLMConfig(): LLMConfig | null {

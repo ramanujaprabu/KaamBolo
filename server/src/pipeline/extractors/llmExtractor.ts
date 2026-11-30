@@ -10,6 +10,15 @@ Rules:
 - Extraction only. NEVER invent a value that is not stated or clearly implied.
 - If a field is not mentioned, leave it empty/null -- do not guess.
 - "materials[].action" is "received" or "used".
+- "workersCount": convert clear approximations ("two dozen" -> 24, "about
+  fifteen" -> 15) to a number, but leave null if truly vague ("a few").
+- "issues": populate this for ANY blocker, delay, shortage, or absence
+  mentioned -- not just material delivery delays. Examples that are issues:
+  a worker/contractor/subcontractor not showing up, equipment broken or
+  missing, a task stalled or blocked, permits/approvals pending, weather
+  stopping work, safety incidents. Each issue is a short, clear description
+  of the problem (rephrase casual speech into a plain statement), status
+  always "open".
 - "date" defaults to today's date (YYYY-MM-DD) if not mentioned.
 - Respond with ONLY a single JSON object, no prose, matching exactly:
 {
