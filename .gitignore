@@ -5,6 +5,6 @@ build/
 *.tsbuildinfo
 .env
 *.log
-server/data/
+backend/data/
 .vercel
 .DS_Store
