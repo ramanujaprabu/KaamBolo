@@ -29,6 +29,12 @@ export function validateExtraction(
     }
   }
 
+  // A draft's own earlier "received" lines are applied before a later "used"
+  // line is checked against stock -- a single report saying "received 50,
+  // used 30" is valid even if today's starting stock is 0.
+  const effectiveStock: Record<string, number> = {};
+  for (const item of inventory) effectiveStock[item.material] = item.stock;
+
   extraction.materials.forEach((line, idx) => {
     const field = `materials[${idx}]`;
     if (!line.unit) {
@@ -41,15 +47,18 @@ export function validateExtraction(
       flags.push({ field, message: `"${line.quantity}" can sound like a similar number when spoken -- please confirm it's correct.`, severity: "warning" });
     }
 
+    const stockBefore = effectiveStock[line.material] ?? 0;
     if (line.action === "used") {
-      const stock = inventory.find((i) => i.material === line.material)?.stock ?? 0;
-      if (line.quantity > stock) {
+      if (line.quantity > stockBefore) {
         flags.push({
           field,
-          message: `Used ${line.quantity} ${line.unit} of ${line.material}, but only ${stock} ${line.unit} in stock.`,
+          message: `Used ${line.quantity} ${line.unit} of ${line.material}, but only ${stockBefore} ${line.unit} in stock.`,
           severity: "block",
         });
       }
+      effectiveStock[line.material] = stockBefore - line.quantity;
+    } else {
+      effectiveStock[line.material] = stockBefore + line.quantity;
     }
 
     const avg = recentAverages[`${line.material}:${line.action}`];
