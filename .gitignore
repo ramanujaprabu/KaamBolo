@@ -3,6 +3,5 @@ dist/
 build/
 .env
 *.log
-data/
-!data/.gitkeep
+server/data/
 .DS_Store
