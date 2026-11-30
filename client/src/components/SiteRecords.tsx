@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Issue, InventoryItem, Report } from "../types";
 import { AskResponse } from "../api";
+import { buildBriefSummary } from "../reportSummary";
 import { IconCheckCircle, IconClipboard, IconDown, IconMessage, IconPackage, IconAlertTriangle, IconSpark, IconUp, IconUsers } from "./icons";
 
 type Tab = "reports" | "inventory" | "issues" | "ask";
@@ -54,6 +55,8 @@ export default function SiteRecords({
       setTimeout(() => setCopiedId(null), 1500);
     });
   }
+
+  const issuesById = useMemo(() => new Map(issues.map((i) => [i.id, i])), [issues]);
 
   const TAB_META: Record<Tab, { label: string; Icon: typeof IconClipboard }> = {
     reports: { label: "Reports", Icon: IconClipboard },
@@ -117,6 +120,9 @@ export default function SiteRecords({
                     <span className="capitalize">{m.material}</span>: <span className="font-semibold text-kaam-primaryLight">{m.quantity} {m.unit}</span>
                   </p>
                 ))}
+                <p className="text-xs text-kaam-textMuted italic mt-2 pt-2 border-t border-white/10">
+                  {buildBriefSummary(r, issuesById)}
+                </p>
                 <button
                   onClick={() => copyWhatsapp(r)}
                   className="font-jakarta btn-touch mt-3 w-full rounded-xl bg-kaam-confirm glow-confirm text-kaam-bg text-sm font-semibold active:scale-[0.98] transition flex items-center justify-center gap-2"

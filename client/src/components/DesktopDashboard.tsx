@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SpeechProvider } from "../speech/SpeechProvider";
 import { TTSProvider } from "../speech/TTSProvider";
 import { AskResponse } from "../api";
 import { ExtractionResult, ExtractorName, Issue, InventoryItem, Report, ValidationFlag } from "../types";
+import { buildBriefSummary } from "../reportSummary";
 import {
   IconAlertTriangle,
   IconCheckCircle,
@@ -96,6 +97,7 @@ export default function DesktopDashboard(props: {
 
   const openIssues = issues.filter((i) => i.status === "open");
   const blockers = flags.filter((f) => f.severity === "block");
+  const issuesById = useMemo(() => new Map(issues.map((i) => [i.id, i])), [issues]);
 
   useEffect(() => {
     if (draft && spokeFor.current !== draft) {
@@ -402,6 +404,7 @@ export default function DesktopDashboard(props: {
                       <IconUsers className="w-3.5 h-3.5 text-kaam-textMuted" /> {r.workersCount} workers
                     </p>
                   )}
+                  <p className="text-xs text-kaam-textMuted italic mt-1">{buildBriefSummary(r, issuesById)}</p>
                   <button onClick={() => copyWhatsapp(r)} className="mt-1.5 w-full text-xs rounded-md bg-kaam-confirm/90 hover:bg-kaam-confirm text-kaam-bg font-semibold py-1.5 transition flex items-center justify-center gap-1.5">
                     {copiedId === r.id ? (
                       <>
