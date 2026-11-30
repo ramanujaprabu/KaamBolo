@@ -1,26 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-// Color/type/shape tokens taken verbatim from the Stitch design export
-// (stitch_kaambolo_voice_site_reporting/DESIGN.md) -- see README "Design
-// system" for provenance. Do not rename these keys casually; components
-// reference them by name (bg-kaam-card, text-kaam-primary, etc.).
+// Single-accent dark theme: indigo as the one brand/decorative color
+// throughout (buttons, active states, glows, background). Green and red
+// are kept ONLY for their standard functional meaning (success / danger),
+// not as decoration -- see index.css for how the background glow and glass
+// panels use this.
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         kaam: {
-          bg: "#141311", // canvas background
-          card: "#1e1c19", // elevated card surface (reports, cards, sheets)
-          surface2: "#292622", // interactive/secondary surface (inputs, chips)
-          surfaceHigh: "#2b2a27",
-          text: "#f7f4ef", // primary off-white text
-          textMuted: "#a78b7d", // outline / muted secondary text
-          outline: "#584237", // outline-variant, ghost borders
-          primary: "#f97316", // safety-helmet orange -- primary CTA / mic
-          primaryLight: "#fb923c",
-          confirm: "#22c55e", // confirm / save green
-          alert: "#ef4444", // listening pulse / blockers
-          warning: "#f59e0b", // validation warnings
+          bg: "#111113", // canvas background
+          card: "#1b1b1f", // elevated card surface (reports, cards, sheets)
+          surface2: "#232328", // interactive/secondary surface (inputs, chips)
+          surfaceHigh: "#2a2a30",
+          text: "#f2f2f5", // primary off-white text
+          textMuted: "#8e8e98", // muted secondary text
+          outline: "#3a3a42", // ghost borders
+          primary: "#6366f1", // indigo -- the one brand/decorative accent
+          primaryLight: "#818cf8",
+          confirm: "#22c55e", // confirm / save green (functional only)
+          alert: "#ef4444", // listening pulse / blockers (functional only)
+          warning: "#f59e0b", // validation warnings (functional only)
           debug: "#0b0d10", // terminal-dark debug console
         },
       },
