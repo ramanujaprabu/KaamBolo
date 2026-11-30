@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { SpeechProvider } from "../speech/SpeechProvider";
 import { Issue } from "../types";
+import { IconAlertTriangle, IconMessage, IconMic, IconPlug, IconRepeat, IconStop } from "./icons";
 
 const LANGUAGES: { code: string; label: string }[] = [
   { code: "en-IN", label: "English" },
@@ -86,12 +87,12 @@ export default function RecordScreen({
     <div className="min-h-screen pb-28 px-4 pt-6 flex flex-col items-center gap-5 max-w-md mx-auto">
       <header className="w-full flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-kaam-primary flex items-center justify-center text-lg">
-            🎙️
+          <div className="w-11 h-11 rounded-xl bg-kaam-primary flex items-center justify-center">
+            <IconMic className="w-5 h-5 text-kaam-bg" />
           </div>
           <div>
-            <h1 className="font-jakarta text-xl font-bold text-kaam-text leading-tight tracking-tight">KaamBolo</h1>
-            <p className="text-[11px] text-kaam-textMuted leading-none -mt-0.5">Speak your work</p>
+            <h1 className="font-jakarta text-2xl font-bold text-kaam-text leading-tight tracking-tight">KaamBolo</h1>
+            <p className="text-xs text-kaam-textMuted leading-none -mt-0.5">Speak your work</p>
           </div>
         </div>
         <button
@@ -103,8 +104,8 @@ export default function RecordScreen({
       </header>
 
       {!llmAvailable && (
-        <div className="w-full glass-inset card-warning text-kaam-text rounded-xl px-4 py-2.5 text-sm flex items-start gap-2">
-          <span>🔌</span>
+        <div className="w-full glass-inset card-warning text-kaam-text rounded-xl px-4 py-2.5 text-sm flex items-start gap-2.5">
+          <IconPlug className="w-4 h-4 text-kaam-warning mt-0.5 shrink-0" />
           <span><span className="font-semibold text-kaam-warning">AI key not set</span> — using offline mode. Reports still extract and save normally.</span>
         </div>
       )}
@@ -116,9 +117,10 @@ export default function RecordScreen({
             {openIssues.map((issue) => (
               <span
                 key={issue.id}
-                className="whitespace-nowrap glass-inset card-alert text-kaam-text text-sm rounded-full pl-3.5 pr-4 py-1.5"
+                className="whitespace-nowrap glass-inset card-alert text-kaam-text text-sm rounded-full pl-3 pr-4 py-1.5 flex items-center gap-1.5"
               >
-                🚧 {issue.description}
+                <IconAlertTriangle className="w-3.5 h-3.5 text-kaam-alert shrink-0" />
+                {issue.description}
               </span>
             ))}
           </div>
@@ -149,17 +151,17 @@ export default function RecordScreen({
           }`}
           aria-label={listening ? "Stop recording" : "Start recording"}
         >
-          <span className="flex flex-col items-center gap-1 font-jakarta">
-            <span className="text-5xl">{listening ? "⏹️" : "🎤"}</span>
+          <span className="flex flex-col items-center gap-2 font-jakarta">
+            {listening ? <IconStop className="w-10 h-10" /> : <IconMic className="w-10 h-10" />}
             <span className="text-sm font-semibold opacity-90">{listening ? "Listening… tap to stop" : "Tap to speak"}</span>
           </span>
         </button>
       </div>
 
       <div className="w-full min-h-[1.5rem] text-center font-inter">
-        {liveText && <p className="fade-up text-kaam-text italic">"{liveText}"</p>}
-        {micError && <p className="fade-up text-kaam-alert">{micError}</p>}
-        {error && <p className="fade-up text-kaam-alert">{error}</p>}
+        {liveText && <p className="fade-up text-lg text-kaam-text italic">"{liveText}"</p>}
+        {micError && <p className="fade-up text-sm text-kaam-alert">{micError}</p>}
+        {error && <p className="fade-up text-sm text-kaam-alert">{error}</p>}
       </div>
 
       <div className="w-full flex flex-col gap-2 card rounded-card p-4">
@@ -184,17 +186,17 @@ export default function RecordScreen({
       <div className="w-full flex flex-col gap-2">
         <p className="font-jakarta text-[11px] font-semibold uppercase tracking-wider text-kaam-textMuted px-0.5">Demo (no mic or key needed)</p>
         <div className="grid grid-cols-1 gap-2">
-          <button onClick={() => onSubmit(DEMO_EN)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
-            🇬🇧 English report
+          <button onClick={() => onSubmit(DEMO_EN)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition flex items-center gap-2.5">
+            <IconMic className="w-4 h-4 text-kaam-textMuted shrink-0" /> English report
           </button>
-          <button onClick={() => onSubmit(DEMO_HI)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
-            🗣️ Hindi-mixed report
+          <button onClick={() => onSubmit(DEMO_HI)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition flex items-center gap-2.5">
+            <IconMic className="w-4 h-4 text-kaam-textMuted shrink-0" /> Hindi-mixed report
           </button>
-          <button onClick={() => onSubmit(DEMO_MISHEAR)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
-            🔁 Misheard quantity (then correct it)
+          <button onClick={() => onSubmit(DEMO_MISHEAR)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition flex items-center gap-2.5">
+            <IconRepeat className="w-4 h-4 text-kaam-textMuted shrink-0" /> Misheard quantity (then correct it)
           </button>
-          <button onClick={onDemoAsk} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
-            💬 Ask "cement used this week?"
+          <button onClick={onDemoAsk} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition flex items-center gap-2.5">
+            <IconMessage className="w-4 h-4 text-kaam-textMuted shrink-0" /> Ask "cement used this week?"
           </button>
         </div>
       </div>

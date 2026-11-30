@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Issue, InventoryItem, Report } from "../types";
 import { AskResponse } from "../api";
+import { IconCheckCircle, IconClipboard, IconDown, IconMessage, IconPackage, IconAlertTriangle, IconSpark, IconUp, IconUsers } from "./icons";
 
 type Tab = "reports" | "inventory" | "issues" | "ask";
 
@@ -54,18 +55,18 @@ export default function SiteRecords({
     });
   }
 
-  const TAB_META: Record<Tab, { label: string; icon: string }> = {
-    reports: { label: "Reports", icon: "📋" },
-    inventory: { label: "Stock", icon: "📦" },
-    issues: { label: "Issues", icon: "🚧" },
-    ask: { label: "Ask site", icon: "💬" },
+  const TAB_META: Record<Tab, { label: string; Icon: typeof IconClipboard }> = {
+    reports: { label: "Reports", Icon: IconClipboard },
+    inventory: { label: "Stock", Icon: IconPackage },
+    issues: { label: "Issues", Icon: IconAlertTriangle },
+    ask: { label: "Ask site", Icon: IconMessage },
   };
 
   return (
     <div className="min-h-screen pb-24 px-4 pt-6 max-w-md mx-auto flex flex-col gap-4">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="font-jakarta text-xl font-bold text-kaam-text tracking-tight">Site records</h1>
+          <h1 className="font-jakarta text-2xl font-bold text-kaam-text tracking-tight">Site records</h1>
           <p className="text-[11px] text-kaam-textMuted leading-none">Reports · inventory · issues</p>
         </div>
         <button onClick={onBack} className="font-jakarta btn-touch px-4 rounded-xl glass-inset text-kaam-text font-semibold text-sm active:scale-95 transition">
@@ -82,7 +83,10 @@ export default function SiteRecords({
               tab === t ? "bg-kaam-primary glow-primary text-kaam-bg" : "glass-inset text-kaam-textMuted"
             }`}
           >
-            <span className="text-base leading-none">{TAB_META[t].icon}</span>
+            {(() => {
+              const Icon = TAB_META[t].Icon;
+              return <Icon className="w-4 h-4" />;
+            })()}
             {TAB_META[t].label}
           </button>
         ))}
@@ -102,17 +106,30 @@ export default function SiteRecords({
                     {r.extractorUsed === "llm" ? "AI" : "OFFLINE"}
                   </span>
                 </div>
-                {r.workersCount !== null && <p className="text-kaam-text mb-1">👷 {r.workersCount} workers</p>}
+                {r.workersCount !== null && (
+                  <p className="text-kaam-text mb-1 flex items-center gap-1.5 text-base">
+                    <IconUsers className="w-4 h-4 text-kaam-textMuted" /> <span className="font-semibold">{r.workersCount}</span> workers
+                  </p>
+                )}
                 {r.materials.map((m, i) => (
-                  <p key={i} className="text-sm text-kaam-text">
-                    {m.action === "received" ? "📥" : "📤"} <span className="capitalize">{m.material}</span>: <span className="font-semibold text-kaam-primaryLight">{m.quantity} {m.unit}</span>
+                  <p key={i} className="text-sm text-kaam-text flex items-center gap-1.5">
+                    {m.action === "received" ? <IconDown className="w-3.5 h-3.5 text-kaam-textMuted" /> : <IconUp className="w-3.5 h-3.5 text-kaam-textMuted" />}
+                    <span className="capitalize">{m.material}</span>: <span className="font-semibold text-kaam-primaryLight">{m.quantity} {m.unit}</span>
                   </p>
                 ))}
                 <button
                   onClick={() => copyWhatsapp(r)}
-                  className="font-jakarta btn-touch mt-3 w-full rounded-xl bg-kaam-confirm glow-confirm text-kaam-bg text-sm font-semibold active:scale-[0.98] transition"
+                  className="font-jakarta btn-touch mt-3 w-full rounded-xl bg-kaam-confirm glow-confirm text-kaam-bg text-sm font-semibold active:scale-[0.98] transition flex items-center justify-center gap-2"
                 >
-                  {copiedId === r.id ? "✓ Copied!" : "📋 Copy WhatsApp text"}
+                  {copiedId === r.id ? (
+                    <>
+                      <IconCheckCircle className="w-4 h-4" /> Copied!
+                    </>
+                  ) : (
+                    <>
+                      <IconClipboard className="w-4 h-4" /> Copy WhatsApp text
+                    </>
+                  )}
                 </button>
               </div>
             ))}
@@ -124,8 +141,10 @@ export default function SiteRecords({
           {inventory.length === 0 && <p className="text-kaam-textMuted text-center py-8">No inventory recorded yet.</p>}
           {inventory.map((item) => (
             <div key={item.material} className="card rounded-xl p-4 flex justify-between items-center fade-up">
-              <span className="capitalize text-kaam-text font-medium">📦 {item.material}</span>
-              <span className="font-bold text-lg text-kaam-primaryLight">
+              <span className="capitalize text-kaam-text font-medium text-base flex items-center gap-2">
+                <IconPackage className="w-4 h-4 text-kaam-textMuted" /> {item.material}
+              </span>
+              <span className="font-bold text-xl text-kaam-primaryLight">
                 {item.stock} <span className="text-xs text-kaam-textMuted font-normal">{item.unit}</span>
               </span>
             </div>
@@ -147,8 +166,13 @@ export default function SiteRecords({
                 }`}
               >
                 <div>
-                  <p className="text-kaam-text">
-                    {issue.status === "open" ? "🚧 " : "✅ "}{issue.description}
+                  <p className="text-kaam-text text-base flex items-center gap-2">
+                    {issue.status === "open" ? (
+                      <IconAlertTriangle className="w-4 h-4 text-kaam-alert shrink-0" />
+                    ) : (
+                      <IconCheckCircle className="w-4 h-4 text-kaam-confirm shrink-0" />
+                    )}
+                    {issue.description}
                   </p>
                   <p className="text-xs text-kaam-textMuted mt-0.5">
                     Opened {issue.openedDate}
@@ -199,7 +223,9 @@ export default function SiteRecords({
           </div>
           {askResult && (
             <div className="card rounded-card p-4 space-y-2 fade-up">
-              <p className="text-lg text-kaam-text">💡 {askResult.answer}</p>
+              <p className="text-xl text-kaam-text flex items-start gap-2">
+                <IconSpark className="w-5 h-5 text-kaam-primaryLight mt-0.5 shrink-0" /> {askResult.answer}
+              </p>
               <p className="font-mono text-xs text-kaam-textMuted bg-kaam-debug rounded-lg px-2 py-1.5 break-all">{askResult.queryExecuted}</p>
               {askResult.rows.length > 0 && (
                 <pre className="font-mono text-xs text-kaam-textMuted whitespace-pre-wrap break-words max-h-40 overflow-y-auto bg-kaam-debug rounded-lg p-2">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ExtractionResult, ExtractorName, ValidationFlag } from "../types";
 import { SpeechProvider } from "../speech/SpeechProvider";
 import { TTSProvider } from "../speech/TTSProvider";
+import { IconAlertTriangle, IconCheckCircle, IconDown, IconInfo, IconMic, IconRepeat, IconUp, IconUsers, IconXCircle } from "./icons";
 
 function buildSummary(draft: ExtractionResult): string {
   const parts: string[] = [];
@@ -83,16 +84,18 @@ export default function ConfirmScreen({
 
   return (
     <div className="min-h-screen pb-24 px-4 pt-6 flex flex-col gap-4 max-w-md mx-auto">
-      <div className="flex items-center gap-2">
-        <span className="text-2xl">🔊</span>
+      <div className="flex items-center gap-3">
+        <div className="w-9 h-9 rounded-lg glass-inset flex items-center justify-center shrink-0">
+          <IconMic className="w-4 h-4 text-kaam-primaryLight" />
+        </div>
         <div>
-          <h1 className="font-jakarta text-xl font-bold text-kaam-text tracking-tight">Confirm report</h1>
-          <p className="text-kaam-textMuted text-[11px]">Read aloud — tap Correct, Save if it's right</p>
+          <h1 className="font-jakarta text-2xl font-bold text-kaam-text tracking-tight">Confirm report</h1>
+          <p className="text-kaam-textMuted text-xs">Read aloud — tap Correct, Save if it's right</p>
         </div>
       </div>
 
       <div className="card rounded-xl px-4 py-3 fade-up">
-        <p className="text-kaam-text text-sm italic">"{rawTranscript}"</p>
+        <p className="text-kaam-text text-base italic">"{rawTranscript}"</p>
         <p className="text-kaam-textMuted text-[11px] mt-1.5 flex items-center gap-1.5">
           <span className={`inline-block w-1.5 h-1.5 rounded-full ${extractorUsed === "llm" ? "bg-kaam-confirm" : "bg-kaam-primary"}`} />
           Extracted by {extractorUsed === "llm" ? "AI (LLM)" : "offline rule-based parser"}
@@ -101,9 +104,9 @@ export default function ConfirmScreen({
 
       <div className="card rounded-card p-4 space-y-4 fade-up">
         {draft.workersCount !== null && (
-          <div className="flex items-center gap-3 text-lg">
-            <span className="text-2xl">👷</span>
-            <span className="text-kaam-text"><span className="font-bold text-kaam-primaryLight">{draft.workersCount}</span> workers present</span>
+          <div className="flex items-center gap-3">
+            <IconUsers className="w-6 h-6 text-kaam-primaryLight shrink-0" />
+            <span className="text-kaam-text text-base"><span className="font-bold text-2xl text-kaam-primaryLight">{draft.workersCount}</span> workers present</span>
           </div>
         )}
         {draft.materials.length > 0 && (
@@ -112,11 +115,15 @@ export default function ConfirmScreen({
             <div className="space-y-2">
               {draft.materials.map((m, i) => (
                 <div key={i} className="flex items-center justify-between glass-inset rounded-xl px-3 py-2.5">
-                  <span className="flex items-center gap-2 capitalize text-kaam-text">
-                    <span className="text-lg">{m.action === "received" ? "📥" : "📤"}</span>
+                  <span className="flex items-center gap-2.5 capitalize text-kaam-text text-base">
+                    {m.action === "received" ? (
+                      <IconDown className="w-4 h-4 text-kaam-textMuted shrink-0" />
+                    ) : (
+                      <IconUp className="w-4 h-4 text-kaam-textMuted shrink-0" />
+                    )}
                     {m.action === "received" ? "Received" : "Used"} {m.material}
                   </span>
-                  <span className="font-bold text-lg text-kaam-primaryLight">
+                  <span className="font-bold text-xl text-kaam-primaryLight">
                     {m.quantity} <span className="text-xs text-kaam-textMuted font-normal">{m.unit}</span>
                   </span>
                 </div>
@@ -128,17 +135,17 @@ export default function ConfirmScreen({
           <div>
             <p className="font-jakarta text-kaam-textMuted text-[11px] font-semibold uppercase tracking-wider mb-2">Issues (will stay open)</p>
             {draft.issues.map((issue, i) => (
-              <div key={i} className="card-alert glass-inset rounded-lg px-3 py-2 text-sm text-kaam-text flex items-start gap-2">
-                <span>🚧</span> {issue.description}
+              <div key={i} className="card-alert glass-inset rounded-lg px-3 py-2 text-sm text-kaam-text flex items-start gap-2.5">
+                <IconAlertTriangle className="w-4 h-4 text-kaam-alert mt-0.5 shrink-0" /> {issue.description}
               </div>
             ))}
           </div>
         )}
         {draft.notes.length > 0 && (
-          <div className="text-kaam-textMuted text-sm space-y-1">
+          <div className="text-kaam-textMuted text-xs space-y-1">
             {draft.notes.map((n, i) => (
               <div key={i} className="flex items-start gap-2">
-                <span>ℹ️</span> {n}
+                <IconInfo className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {n}
               </div>
             ))}
           </div>
@@ -150,11 +157,16 @@ export default function ConfirmScreen({
           {flags.map((f, i) => (
             <div
               key={i}
-              className={`text-sm rounded-xl px-3.5 py-2.5 flex items-start gap-2 text-kaam-text ${
+              className={`text-sm rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 text-kaam-text ${
                 f.severity === "block" ? "card-alert glass-inset" : "card-warning glass-inset"
               }`}
             >
-              <span>{f.severity === "block" ? "⛔" : "⚠️"}</span> {f.message}
+              {f.severity === "block" ? (
+                <IconXCircle className="w-4 h-4 text-kaam-alert mt-0.5 shrink-0" />
+              ) : (
+                <IconAlertTriangle className="w-4 h-4 text-kaam-warning mt-0.5 shrink-0" />
+              )}
+              {f.message}
             </div>
           ))}
         </div>
@@ -174,9 +186,10 @@ export default function ConfirmScreen({
           />
           <button
             onClick={startMicCorrection}
-            className={`btn-touch px-4 rounded-xl font-medium transition ${listening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "glass-inset text-kaam-text active:scale-95"}`}
+            className={`btn-touch px-4 rounded-xl font-medium transition flex items-center justify-center ${listening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "glass-inset text-kaam-text active:scale-95"}`}
+            aria-label="Correct by voice"
           >
-            🎤
+            <IconMic className="w-4 h-4" />
           </button>
           <button
             onClick={() => submitCorrection(correctionText)}
@@ -197,18 +210,24 @@ export default function ConfirmScreen({
         <button
           disabled={saving || blockers.length > 0}
           onClick={onConfirmSave}
-          className="font-jakarta btn-touch rounded-2xl bg-kaam-confirm glow-confirm disabled:shadow-none disabled:glass-inset disabled:text-kaam-textMuted text-kaam-bg text-lg font-bold active:scale-[0.98] transition"
+          className="font-jakarta btn-touch rounded-2xl bg-kaam-confirm glow-confirm disabled:shadow-none disabled:glass-inset disabled:text-kaam-textMuted text-kaam-bg text-lg font-bold active:scale-[0.98] transition flex items-center justify-center gap-2"
         >
-          {saving ? "Saving…" : "✅ Correct, Save"}
+          {saving ? (
+            "Saving…"
+          ) : (
+            <>
+              <IconCheckCircle className="w-5 h-5" /> Correct, Save
+            </>
+          )}
         </button>
         {blockers.length > 0 && (
           <p className="text-kaam-alert text-sm text-center">Resolve the blocking issue above (or redo) before saving.</p>
         )}
         <button
           onClick={onRedo}
-          className="font-jakarta btn-touch rounded-2xl glass-inset text-kaam-text text-base font-semibold active:scale-[0.98] transition"
+          className="font-jakarta btn-touch rounded-2xl glass-inset text-kaam-text text-base font-semibold active:scale-[0.98] transition flex items-center justify-center gap-2"
         >
-          🔁 Redo from scratch
+          <IconRepeat className="w-4 h-4" /> Redo from scratch
         </button>
       </div>
     </div>

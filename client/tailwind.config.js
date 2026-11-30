@@ -19,7 +19,7 @@ export default {
           outline: "#3a3a42", // ghost borders
           primary: "#6366f1", // indigo -- the one brand/decorative accent
           primaryLight: "#818cf8",
-          confirm: "#22c55e", // confirm / save green (functional only)
+          confirm: "#a78bfa", // violet -- analogous to indigo, for save/success
           alert: "#ef4444", // listening pulse / blockers (functional only)
           warning: "#f59e0b", // validation warnings (functional only)
           debug: "#0b0d10", // terminal-dark debug console
