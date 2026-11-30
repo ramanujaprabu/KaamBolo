@@ -62,13 +62,13 @@ export default function SiteRecords({
   };
 
   return (
-    <div className="min-h-screen bg-kaam-bg pb-24 px-4 pt-6 max-w-md mx-auto flex flex-col gap-4">
+    <div className="min-h-screen pb-24 px-4 pt-6 max-w-md mx-auto flex flex-col gap-4">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="font-jakarta text-xl font-bold text-kaam-text tracking-tight">Site records</h1>
           <p className="text-[11px] text-kaam-textMuted leading-none">Reports · inventory · issues</p>
         </div>
-        <button onClick={onBack} className="font-jakarta btn-touch px-4 rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text font-semibold text-sm active:scale-95 transition">
+        <button onClick={onBack} className="font-jakarta btn-touch px-4 rounded-xl glass-inset text-kaam-text font-semibold text-sm active:scale-95 transition">
           ← Record
         </button>
       </header>
@@ -79,7 +79,7 @@ export default function SiteRecords({
             key={t}
             onClick={() => setTab(t)}
             className={`font-jakarta btn-touch rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 transition-all ${
-              tab === t ? "bg-kaam-primary text-kaam-bg" : "bg-kaam-surface2 text-kaam-textMuted"
+              tab === t ? "bg-kaam-primary glow-primary text-kaam-bg" : "glass-inset text-kaam-textMuted"
             }`}
           >
             <span className="text-base leading-none">{TAB_META[t].icon}</span>
@@ -110,7 +110,7 @@ export default function SiteRecords({
                 ))}
                 <button
                   onClick={() => copyWhatsapp(r)}
-                  className="font-jakarta btn-touch mt-3 w-full rounded-xl bg-kaam-confirm text-kaam-bg text-sm font-semibold active:scale-[0.98] transition"
+                  className="font-jakarta btn-touch mt-3 w-full rounded-xl bg-kaam-confirm glow-confirm text-kaam-bg text-sm font-semibold active:scale-[0.98] transition"
                 >
                   {copiedId === r.id ? "✓ Copied!" : "📋 Copy WhatsApp text"}
                 </button>
@@ -142,7 +142,7 @@ export default function SiteRecords({
             .map((issue) => (
               <div
                 key={issue.id}
-                className={`rounded-xl p-3.5 flex items-center justify-between gap-2 fade-up bg-kaam-surface2 ${
+                className={`rounded-xl p-3.5 flex items-center justify-between gap-2 fade-up glass-inset ${
                   issue.status === "open" ? "card-alert" : ""
                 }`}
               >
@@ -176,10 +176,10 @@ export default function SiteRecords({
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && runAsk(question)}
-              className="flex-1 rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text px-3 btn-touch focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+              className="flex-1 rounded-xl glass-inset text-kaam-text px-3 btn-touch focus:outline-none focus:ring-2 focus:ring-kaam-primary"
               placeholder="How many cement bags did we use this week?"
             />
-            <button onClick={() => runAsk(question)} className="font-jakarta btn-touch px-5 rounded-xl bg-kaam-primary text-kaam-bg font-semibold active:scale-95 transition">
+            <button onClick={() => runAsk(question)} className="font-jakarta btn-touch px-5 rounded-xl bg-kaam-primary glow-primary text-kaam-bg font-semibold active:scale-95 transition">
               {asking ? "…" : "Ask"}
             </button>
           </div>
@@ -191,7 +191,7 @@ export default function SiteRecords({
                   setQuestion(suggestion);
                   runAsk(suggestion);
                 }}
-                className="text-xs text-kaam-textMuted bg-kaam-surface2 rounded-full px-3 py-1.5 active:scale-95 transition"
+                className="text-xs text-kaam-textMuted glass-inset rounded-full px-3 py-1.5 active:scale-95 transition"
               >
                 {suggestion}
               </button>

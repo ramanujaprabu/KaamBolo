@@ -83,7 +83,7 @@ export default function RecordScreen({
   }
 
   return (
-    <div className="min-h-screen bg-kaam-bg pb-28 px-4 pt-6 flex flex-col items-center gap-5 max-w-md mx-auto">
+    <div className="min-h-screen pb-28 px-4 pt-6 flex flex-col items-center gap-5 max-w-md mx-auto">
       <header className="w-full flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-10 h-10 rounded-xl bg-kaam-primary flex items-center justify-center text-lg">
@@ -96,14 +96,14 @@ export default function RecordScreen({
         </div>
         <button
           onClick={onGoToSite}
-          className="font-jakarta btn-touch px-4 rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text font-semibold text-sm active:scale-95 transition"
+          className="font-jakarta btn-touch px-4 rounded-xl glass-inset text-kaam-text font-semibold text-sm active:scale-95 transition"
         >
           Site records
         </button>
       </header>
 
       {!llmAvailable && (
-        <div className="w-full bg-kaam-surface2 border-l-4 border-kaam-warning text-kaam-text rounded-xl px-4 py-2.5 text-sm flex items-start gap-2">
+        <div className="w-full glass-inset card-warning text-kaam-text rounded-xl px-4 py-2.5 text-sm flex items-start gap-2">
           <span>🔌</span>
           <span><span className="font-semibold text-kaam-warning">AI key not set</span> — using offline mode. Reports still extract and save normally.</span>
         </div>
@@ -116,7 +116,7 @@ export default function RecordScreen({
             {openIssues.map((issue) => (
               <span
                 key={issue.id}
-                className="whitespace-nowrap bg-kaam-surface2 border-l-4 border-kaam-alert text-kaam-text text-sm rounded-full pl-3.5 pr-4 py-1.5"
+                className="whitespace-nowrap glass-inset card-alert text-kaam-text text-sm rounded-full pl-3.5 pr-4 py-1.5"
               >
                 🚧 {issue.description}
               </span>
@@ -132,8 +132,8 @@ export default function RecordScreen({
             onClick={() => onLanguageChange(l.code)}
             className={`font-jakarta btn-touch rounded-xl text-sm font-semibold transition-all ${
               language === l.code
-                ? "bg-kaam-primary text-kaam-bg"
-                : "bg-kaam-surface2 text-kaam-text active:scale-95"
+                ? "bg-kaam-primary text-kaam-bg glow-primary"
+                : "glass-inset text-kaam-text active:scale-95"
             }`}
           >
             {l.label}
@@ -145,7 +145,7 @@ export default function RecordScreen({
         <button
           onClick={listening ? stopListening : startListening}
           className={`relative w-48 h-48 rounded-full text-kaam-text flex items-center justify-center transition-all duration-150 ${
-            listening ? "bg-kaam-alert scale-105 animate-mic-pulse" : "bg-kaam-primary active:scale-95"
+            listening ? "bg-kaam-alert scale-105 animate-mic-pulse glow-alert" : "bg-kaam-primary active:scale-95 glow-primary"
           }`}
           aria-label={listening ? "Stop recording" : "Start recording"}
         >
@@ -170,12 +170,12 @@ export default function RecordScreen({
           value={typedText}
           onChange={(e) => setTypedText(e.target.value)}
           rows={3}
-          className="w-full rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text p-3 text-[16px] focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+          className="w-full rounded-xl glass-inset text-kaam-text p-3 text-[16px] focus:outline-none focus:ring-2 focus:ring-kaam-primary"
           placeholder="e.g. Received 50 cement bags, used 30, steel hasn't arrived"
         />
         <button
           onClick={submitTyped}
-          className="font-jakarta btn-touch rounded-xl bg-kaam-surface2 border border-white/10 hover:border-white/20 text-kaam-text font-semibold transition active:scale-95"
+          className="font-jakarta btn-touch rounded-xl glass-inset hover:border-white/20 text-kaam-text font-semibold transition active:scale-95"
         >
           Submit text
         </button>
@@ -184,16 +184,16 @@ export default function RecordScreen({
       <div className="w-full flex flex-col gap-2">
         <p className="font-jakarta text-[11px] font-semibold uppercase tracking-wider text-kaam-textMuted px-0.5">Demo (no mic or key needed)</p>
         <div className="grid grid-cols-1 gap-2">
-          <button onClick={() => onSubmit(DEMO_EN)} className="font-jakarta btn-touch rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
+          <button onClick={() => onSubmit(DEMO_EN)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
             🇬🇧 English report
           </button>
-          <button onClick={() => onSubmit(DEMO_HI)} className="font-jakarta btn-touch rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
+          <button onClick={() => onSubmit(DEMO_HI)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
             🗣️ Hindi-mixed report
           </button>
-          <button onClick={() => onSubmit(DEMO_MISHEAR)} className="font-jakarta btn-touch rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
+          <button onClick={() => onSubmit(DEMO_MISHEAR)} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
             🔁 Misheard quantity (then correct it)
           </button>
-          <button onClick={onDemoAsk} className="font-jakarta btn-touch rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
+          <button onClick={onDemoAsk} className="font-jakarta btn-touch rounded-xl glass-inset text-kaam-text text-sm font-medium text-left px-4 active:scale-[0.98] transition">
             💬 Ask "cement used this week?"
           </button>
         </div>

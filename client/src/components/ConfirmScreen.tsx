@@ -82,7 +82,7 @@ export default function ConfirmScreen({
   const blockers = flags.filter((f) => f.severity === "block");
 
   return (
-    <div className="min-h-screen bg-kaam-bg pb-24 px-4 pt-6 flex flex-col gap-4 max-w-md mx-auto">
+    <div className="min-h-screen pb-24 px-4 pt-6 flex flex-col gap-4 max-w-md mx-auto">
       <div className="flex items-center gap-2">
         <span className="text-2xl">🔊</span>
         <div>
@@ -111,7 +111,7 @@ export default function ConfirmScreen({
             <p className="font-jakarta text-kaam-textMuted text-[11px] font-semibold uppercase tracking-wider mb-2">Materials</p>
             <div className="space-y-2">
               {draft.materials.map((m, i) => (
-                <div key={i} className="flex items-center justify-between bg-kaam-surface2 rounded-xl px-3 py-2.5">
+                <div key={i} className="flex items-center justify-between glass-inset rounded-xl px-3 py-2.5">
                   <span className="flex items-center gap-2 capitalize text-kaam-text">
                     <span className="text-lg">{m.action === "received" ? "📥" : "📤"}</span>
                     {m.action === "received" ? "Received" : "Used"} {m.material}
@@ -128,7 +128,7 @@ export default function ConfirmScreen({
           <div>
             <p className="font-jakarta text-kaam-textMuted text-[11px] font-semibold uppercase tracking-wider mb-2">Issues (will stay open)</p>
             {draft.issues.map((issue, i) => (
-              <div key={i} className="card-alert bg-kaam-surface2 rounded-lg px-3 py-2 text-sm text-kaam-text flex items-start gap-2">
+              <div key={i} className="card-alert glass-inset rounded-lg px-3 py-2 text-sm text-kaam-text flex items-start gap-2">
                 <span>🚧</span> {issue.description}
               </div>
             ))}
@@ -151,7 +151,7 @@ export default function ConfirmScreen({
             <div
               key={i}
               className={`text-sm rounded-xl px-3.5 py-2.5 flex items-start gap-2 text-kaam-text ${
-                f.severity === "block" ? "card-alert bg-kaam-surface2" : "card-warning bg-kaam-surface2"
+                f.severity === "block" ? "card-alert glass-inset" : "card-warning glass-inset"
               }`}
             >
               <span>{f.severity === "block" ? "⛔" : "⚠️"}</span> {f.message}
@@ -169,18 +169,18 @@ export default function ConfirmScreen({
             value={correctionText}
             onChange={(e) => setCorrectionText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submitCorrection(correctionText)}
-            className="flex-1 rounded-xl bg-kaam-surface2 border border-white/10 text-kaam-text px-3 btn-touch focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+            className="flex-1 rounded-xl glass-inset text-kaam-text px-3 btn-touch focus:outline-none focus:ring-2 focus:ring-kaam-primary"
             placeholder='e.g. "no, used 50"'
           />
           <button
             onClick={startMicCorrection}
-            className={`btn-touch px-4 rounded-xl font-medium transition ${listening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "bg-kaam-surface2 text-kaam-text active:scale-95"}`}
+            className={`btn-touch px-4 rounded-xl font-medium transition ${listening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "glass-inset text-kaam-text active:scale-95"}`}
           >
             🎤
           </button>
           <button
             onClick={() => submitCorrection(correctionText)}
-            className="font-jakarta btn-touch px-4 rounded-xl bg-kaam-primary text-kaam-bg font-semibold active:scale-95 transition"
+            className="font-jakarta btn-touch px-4 rounded-xl bg-kaam-primary glow-primary text-kaam-bg font-semibold active:scale-95 transition"
           >
             Apply
           </button>
@@ -197,7 +197,7 @@ export default function ConfirmScreen({
         <button
           disabled={saving || blockers.length > 0}
           onClick={onConfirmSave}
-          className="font-jakarta btn-touch rounded-2xl bg-kaam-confirm disabled:bg-kaam-surface2 disabled:text-kaam-textMuted text-kaam-bg text-lg font-bold active:scale-[0.98] transition"
+          className="font-jakarta btn-touch rounded-2xl bg-kaam-confirm glow-confirm disabled:shadow-none disabled:glass-inset disabled:text-kaam-textMuted text-kaam-bg text-lg font-bold active:scale-[0.98] transition"
         >
           {saving ? "Saving…" : "✅ Correct, Save"}
         </button>
@@ -206,7 +206,7 @@ export default function ConfirmScreen({
         )}
         <button
           onClick={onRedo}
-          className="font-jakarta btn-touch rounded-2xl bg-kaam-surface2 border border-white/10 text-kaam-text text-base font-semibold active:scale-[0.98] transition"
+          className="font-jakarta btn-touch rounded-2xl glass-inset text-kaam-text text-base font-semibold active:scale-[0.98] transition"
         >
           🔁 Redo from scratch
         </button>

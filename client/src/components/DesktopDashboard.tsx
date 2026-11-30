@@ -177,8 +177,8 @@ export default function DesktopDashboard(props: {
   }
 
   return (
-    <div className="min-h-screen bg-kaam-bg">
-      <header className="border-b border-white/5 px-8 py-4 flex items-center justify-between sticky top-0 bg-kaam-bg/90 backdrop-blur z-30">
+    <div className="min-h-screen">
+      <header className="border-b border-white/10 px-8 py-4 flex items-center justify-between sticky top-0 bg-white/5 backdrop-blur-xl z-30">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-kaam-primary flex items-center justify-center text-base">🎙️</div>
           <div>
@@ -200,7 +200,7 @@ export default function DesktopDashboard(props: {
                 key={l.code}
                 onClick={() => onLanguageChange(l.code)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-semibold font-jakarta transition ${
-                  language === l.code ? "bg-kaam-primary text-kaam-bg" : "bg-kaam-surface2 text-kaam-textMuted hover:text-kaam-text"
+                  language === l.code ? "bg-kaam-primary glow-primary text-kaam-bg" : "glass-inset text-kaam-textMuted hover:text-kaam-text"
                 }`}
               >
                 {l.label}
@@ -213,7 +213,7 @@ export default function DesktopDashboard(props: {
       {openIssues.length > 0 && (
         <div className="px-8 pt-4 flex gap-2 overflow-x-auto">
           {openIssues.map((issue) => (
-            <span key={issue.id} className="whitespace-nowrap bg-kaam-surface2 border-l-2 border-kaam-alert text-kaam-text text-xs rounded-full pl-3 pr-3.5 py-1.5">
+            <span key={issue.id} className="whitespace-nowrap glass-inset card-alert text-kaam-text text-xs rounded-full pl-3 pr-3.5 py-1.5">
               🚧 {issue.description}
             </span>
           ))}
@@ -228,7 +228,7 @@ export default function DesktopDashboard(props: {
               <button
                 onClick={listening ? stopListening : startListening}
                 className={`w-28 h-28 rounded-full flex items-center justify-center text-kaam-text transition-all ${
-                  listening ? "bg-kaam-alert animate-mic-pulse" : "bg-kaam-primary hover:brightness-110"
+                  listening ? "bg-kaam-alert animate-mic-pulse glow-alert" : "bg-kaam-primary hover:brightness-110 glow-primary"
                 }`}
                 aria-label={listening ? "Stop recording" : "Start recording"}
               >
@@ -251,25 +251,25 @@ export default function DesktopDashboard(props: {
                   value={typedText}
                   onChange={(e) => setTypedText(e.target.value)}
                   rows={3}
-                  className="w-full rounded-lg bg-kaam-surface2 border border-white/10 text-kaam-text p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+                  className="w-full rounded-lg glass-inset text-kaam-text p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
                   placeholder="e.g. Received 50 cement bags, used 30, steel hasn't arrived"
                 />
-                <button onClick={submitTyped} className="rounded-lg bg-kaam-surface2 border border-white/10 hover:border-white/20 text-kaam-text font-semibold font-jakarta text-sm py-2 transition">
+                <button onClick={submitTyped} className="rounded-lg glass-inset hover:border-white/20 text-kaam-text font-semibold font-jakarta text-sm py-2 transition">
                   Submit text
                 </button>
               </div>
 
               <div className="w-full border-t border-white/5 pt-4 flex flex-col gap-1.5">
                 <p className="font-jakarta text-[11px] font-semibold uppercase tracking-wider text-kaam-textMuted mb-1">Demo</p>
-                <button onClick={() => onSubmit(DEMO_EN)} className="text-left text-sm rounded-lg bg-kaam-surface2 hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🇬🇧 English report</button>
-                <button onClick={() => onSubmit(DEMO_HI)} className="text-left text-sm rounded-lg bg-kaam-surface2 hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🗣️ Hindi-mixed report</button>
-                <button onClick={() => onSubmit(DEMO_MISHEAR)} className="text-left text-sm rounded-lg bg-kaam-surface2 hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🔁 Misheard quantity</button>
+                <button onClick={() => onSubmit(DEMO_EN)} className="text-left text-sm rounded-lg glass-inset hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🇬🇧 English report</button>
+                <button onClick={() => onSubmit(DEMO_HI)} className="text-left text-sm rounded-lg glass-inset hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🗣️ Hindi-mixed report</button>
+                <button onClick={() => onSubmit(DEMO_MISHEAR)} className="text-left text-sm rounded-lg glass-inset hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition">🔁 Misheard quantity</button>
                 <button
                   onClick={() => {
                     setQuestion("How many cement bags did we use this week?");
                     runAsk("How many cement bags did we use this week?");
                   }}
-                  className="text-left text-sm rounded-lg bg-kaam-surface2 hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition"
+                  className="text-left text-sm rounded-lg glass-inset hover:bg-kaam-surfaceHigh text-kaam-text px-3 py-2 transition"
                 >
                   💬 Ask "cement used this week?"
                 </button>
@@ -288,20 +288,20 @@ export default function DesktopDashboard(props: {
                   <div className="flex items-center gap-2 text-sm text-kaam-text">👷 <span className="font-bold text-kaam-primaryLight">{draft.workersCount}</span> workers present</div>
                 )}
                 {draft.materials.map((m, i) => (
-                  <div key={i} className="flex items-center justify-between bg-kaam-surface2 rounded-lg px-3 py-2 text-sm">
+                  <div key={i} className="flex items-center justify-between glass-inset rounded-lg px-3 py-2 text-sm">
                     <span className="capitalize text-kaam-text">{m.action === "received" ? "📥" : "📤"} {m.action} {m.material}</span>
                     <span className="font-bold text-kaam-primaryLight">{m.quantity} <span className="text-xs text-kaam-textMuted font-normal">{m.unit}</span></span>
                   </div>
                 ))}
                 {draft.issues.map((issue, i) => (
-                  <div key={i} className="card-alert bg-kaam-surface2 rounded-lg px-3 py-2 text-sm text-kaam-text">🚧 {issue.description}</div>
+                  <div key={i} className="card-alert glass-inset rounded-lg px-3 py-2 text-sm text-kaam-text">🚧 {issue.description}</div>
                 ))}
               </div>
 
               {flags.length > 0 && (
                 <div className="space-y-1.5">
                   {flags.map((f, i) => (
-                    <div key={i} className={`text-xs rounded-lg px-3 py-2 text-kaam-text ${f.severity === "block" ? "card-alert bg-kaam-surface2" : "card-warning bg-kaam-surface2"}`}>
+                    <div key={i} className={`text-xs rounded-lg px-3 py-2 text-kaam-text ${f.severity === "block" ? "card-alert glass-inset" : "card-warning glass-inset"}`}>
                       {f.severity === "block" ? "⛔" : "⚠️"} {f.message}
                     </div>
                   ))}
@@ -314,21 +314,21 @@ export default function DesktopDashboard(props: {
                   onChange={(e) => setCorrectionText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && submitCorrection(correctionText)}
                   placeholder='e.g. "no, used 50"'
-                  className="flex-1 rounded-lg bg-kaam-surface2 border border-white/10 text-kaam-text px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+                  className="flex-1 rounded-lg glass-inset text-kaam-text px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
                 />
-                <button onClick={startCorrectionMic} className={`px-3 rounded-lg text-sm transition ${correctionListening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "bg-kaam-surface2 text-kaam-text"}`}>🎤</button>
-                <button onClick={() => submitCorrection(correctionText)} className="px-3 rounded-lg bg-kaam-primary text-kaam-bg text-sm font-semibold font-jakarta">Apply</button>
+                <button onClick={startCorrectionMic} className={`px-3 rounded-lg text-sm transition ${correctionListening ? "bg-kaam-alert text-kaam-text animate-mic-pulse" : "glass-inset text-kaam-text"}`}>🎤</button>
+                <button onClick={() => submitCorrection(correctionText)} className="px-3 rounded-lg bg-kaam-primary glow-primary text-kaam-bg text-sm font-semibold font-jakarta">Apply</button>
               </div>
 
               <div className="flex flex-col gap-2 pt-1">
                 <button
                   disabled={saving || blockers.length > 0}
                   onClick={onConfirmSave}
-                  className="rounded-lg bg-kaam-confirm disabled:bg-kaam-surface2 disabled:text-kaam-textMuted text-kaam-bg font-bold font-jakarta py-2.5 transition hover:brightness-110"
+                  className="rounded-lg bg-kaam-confirm glow-confirm disabled:shadow-none disabled:glass-inset disabled:text-kaam-textMuted text-kaam-bg font-bold font-jakarta py-2.5 transition hover:brightness-110"
                 >
                   {saving ? "Saving…" : "✅ Correct, Save"}
                 </button>
-                <button onClick={onRedo} className="rounded-lg bg-kaam-surface2 border border-white/10 text-kaam-text font-semibold font-jakarta py-2.5 transition hover:border-white/20">
+                <button onClick={onRedo} className="rounded-lg glass-inset text-kaam-text font-semibold font-jakarta py-2.5 transition hover:border-white/20">
                   🔁 Redo from scratch
                 </button>
               </div>
@@ -343,7 +343,7 @@ export default function DesktopDashboard(props: {
             <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
               {reports.length === 0 && <p className="text-kaam-textMuted text-sm">No reports yet.</p>}
               {reports.slice().reverse().slice(0, 8).map((r) => (
-                <div key={r.id} className="bg-kaam-surface2 rounded-lg p-3 text-sm">
+                <div key={r.id} className="glass-inset rounded-lg p-3 text-sm">
                   <div className="flex justify-between text-xs text-kaam-textMuted mb-1">
                     <span className="font-semibold text-kaam-text">{r.date}</span>
                     <span>{r.extractorUsed === "llm" ? "AI" : "offline"}</span>
@@ -362,7 +362,7 @@ export default function DesktopDashboard(props: {
             <div className="space-y-2">
               {inventory.length === 0 && <p className="text-kaam-textMuted text-sm">No inventory yet.</p>}
               {inventory.map((item) => (
-                <div key={item.material} className="flex justify-between items-center bg-kaam-surface2 rounded-lg px-3 py-2 text-sm">
+                <div key={item.material} className="flex justify-between items-center glass-inset rounded-lg px-3 py-2 text-sm">
                   <span className="capitalize text-kaam-text">{item.material}</span>
                   <span className="font-bold text-kaam-primaryLight">{item.stock} <span className="text-xs text-kaam-textMuted font-normal">{item.unit}</span></span>
                 </div>
@@ -375,7 +375,7 @@ export default function DesktopDashboard(props: {
             <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
               {issues.length === 0 && <p className="text-kaam-textMuted text-sm">No issues recorded.</p>}
               {issues.slice().reverse().map((issue) => (
-                <div key={issue.id} className={`rounded-lg p-2.5 text-sm bg-kaam-surface2 flex items-center justify-between gap-2 ${issue.status === "open" ? "card-alert" : ""}`}>
+                <div key={issue.id} className={`rounded-lg p-2.5 text-sm glass-inset flex items-center justify-between gap-2 ${issue.status === "open" ? "card-alert" : ""}`}>
                   <span className="text-kaam-text">{issue.status === "open" ? "🚧" : "✅"} {issue.description}</span>
                   {issue.status === "open" && (
                     <button onClick={() => onCloseIssue(issue.description.split(" ")[0])} className="shrink-0 text-xs px-2 py-1 rounded-md bg-kaam-confirm text-kaam-bg font-semibold">Arrived</button>
@@ -393,12 +393,12 @@ export default function DesktopDashboard(props: {
                 onChange={(e) => setQuestion(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && runAsk(question)}
                 placeholder="How many cement bags used this week?"
-                className="flex-1 rounded-lg bg-kaam-surface2 border border-white/10 text-kaam-text px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
+                className="flex-1 rounded-lg glass-inset text-kaam-text px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kaam-primary"
               />
-              <button onClick={() => runAsk(question)} className="px-3 rounded-lg bg-kaam-primary text-kaam-bg text-sm font-semibold font-jakarta">{asking ? "…" : "Ask"}</button>
+              <button onClick={() => runAsk(question)} className="px-3 rounded-lg bg-kaam-primary glow-primary text-kaam-bg text-sm font-semibold font-jakarta">{asking ? "…" : "Ask"}</button>
             </div>
             {askResult ? (
-              <div className="bg-kaam-surface2 rounded-lg p-3 text-sm space-y-1.5">
+              <div className="glass-inset rounded-lg p-3 text-sm space-y-1.5">
                 <p className="text-kaam-text">💡 {askResult.answer}</p>
                 <p className="font-mono text-[11px] text-kaam-textMuted bg-kaam-debug rounded px-2 py-1 break-all">{askResult.queryExecuted}</p>
               </div>
