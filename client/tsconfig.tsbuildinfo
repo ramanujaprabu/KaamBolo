@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/confirmscreen.tsx","./src/components/debugpanel.tsx","./src/components/recordscreen.tsx","./src/components/siterecords.tsx","./src/speech/speechprovider.ts","./src/speech/ttsprovider.ts"],"version":"5.9.3"}
