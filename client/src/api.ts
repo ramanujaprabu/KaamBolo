@@ -1,7 +1,14 @@
 import { ExtractionResult, ExtractorName, Issue, InventoryItem, Report, ValidationFlag } from "./types";
 
-async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, {
+// Empty by default, meaning "same origin as the frontend" -- the case for
+// Docker and for an all-in-one Vercel deployment (api/[...path].ts on the
+// same domain). Set VITE_API_BASE_URL at build time (e.g. a Render URL like
+// https://kaambolo-api.onrender.com) when the frontend and backend are
+// deployed separately -- see README "Split deployment".
+const API_BASE = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "";
+
+async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -13,8 +20,8 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return res.json();
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+async function getJson<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`);
   if (!res.ok) throw new Error("Request failed");
   return res.json();
 }

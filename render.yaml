@@ -1,0 +1,30 @@
+# Render Blueprint for the KaamBolo API only (no client build) -- use this
+# when deploying frontend and backend separately: frontend on Vercel
+# (static build, see vercel.json), backend here on Render. See README
+# "Split deployment" for the full walkthrough.
+#
+# Render runs this as a normal long-lived Node process (not a serverless
+# function), so the JSON file store persists across requests the whole time
+# the service stays up -- a better fit for this app than Vercel's
+# per-invocation model. On Render's free tier the service still sleeps
+# after 15 minutes idle and loses its ephemeral disk on the next deploy or
+# a cold wake; attach a paid Render Disk at /app/data for guaranteed
+# durability.
+services:
+  - type: web
+    name: kaambolo-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

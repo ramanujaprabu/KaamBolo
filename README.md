@@ -132,6 +132,7 @@ api/      Vercel serverless entrypoint only -- mounts the same
           server/src/app.ts. Unused by Docker/local dev.
 Dockerfile, docker-compose.yml   Single-container build & run (primary path).
 vercel.json, package.json (root)   Vercel deployment config (see section 11).
+render.yaml   Render blueprint for the backend-only split deployment.
 ```
 
 ## 5. The pipeline, in code
@@ -253,35 +254,60 @@ debug console keeps its own separate terminal styling (`#0B0D10`,
 JetBrains Mono) so it reads as a diagnostic layer rather than part of the
 supervisor-facing app.
 
-## 11. Deploy to Vercel (optional -- for a shareable public demo link)
+## 11. Deployment options beyond Docker
 
-Docker is the primary, fully-persistent way to run KaamBolo (see section 1).
-Vercel is also supported for a quick public link to show someone, with one
-important trade-off explained below.
+Docker (section 1) is the primary, fully-persistent way to run KaamBolo.
+Two web-hosting options are also wired up, for a shareable public link.
 
-**Steps**: push this repo to GitHub (already done if you're reading this on
-GitHub), then on vercel.com choose "Add New Project" -> import the repo.
-Vercel auto-detects the config in `vercel.json` -- no changes needed. Add
+### 11a. All-in-one on Vercel
+
+Push this repo to GitHub, then on vercel.com choose "Add New Project" ->
+import the repo -> set **Framework Preset to "Other"** (`vercel.json`
+already defines the install/build/output commands explicitly, so a
+framework preset would only risk conflicting with them). Add
 `LLM_PROVIDER` / `LLM_API_KEY` as environment variables in the Vercel
-project settings if you want AI-assisted extraction there too (same free
+project settings for AI-assisted extraction there too (same free
 Groq/Gemini options as section 2); leave them unset for offline mode.
 
 **How it's wired**: `vercel.json` builds `client/` as static output and
 deploys `api/[...path].ts` as a serverless function that mounts the same
-Express app used by Docker (`server/src/app.ts`, shared by both entrypoints
+Express app used by Docker (`server/src/app.ts`, shared by every entrypoint
 so there's exactly one copy of the routing/pipeline logic).
 
 **The trade-off**: Vercel serverless functions have an ephemeral,
 effectively read-only filesystem (writes are only allowed under `/tmp`,
-and `/tmp` is wiped whenever the function's container recycles, which
-happens unpredictably -- after idle periods, during scaling, etc). KaamBolo's
-JSON-file store still works there, so a demo session (a run of reports,
+wiped whenever the function's container recycles -- unpredictable, e.g.
+after idle periods or during scaling). A demo session (a run of reports,
 corrections, and queries back-to-back) behaves normally, but **data is not
-guaranteed to persist** across a cold start the way it does with the Docker
-named volume. If you need durable storage on Vercel, swap `JsonRepository`
-for a hosted store (Vercel KV/Postgres, etc.) behind the same `Repository`
-methods -- nothing else in the app would need to change. For anything where
-persistence matters, use Docker.
+guaranteed to persist** across a cold start.
+
+### 11b. Split: frontend on Vercel, backend on Render
+
+A better fit if the backend needs to actually hold onto data for longer than
+one sitting, without paying for Docker hosting. Render runs the API as a
+normal long-lived Node process (not a per-request serverless function), so
+the JSON file store persists across requests for as long as the service
+stays up.
+
+**Backend (Render)**: on render.com, "New" -> "Blueprint" -> point it at
+this repo. `render.yaml` at the repo root configures everything (builds and
+starts only `server/`, health-checked at `/api/health`). Add `LLM_PROVIDER`
+/ `LLM_API_KEY` in the Render dashboard if you want AI extraction. Note the
+service's URL once deployed (e.g. `https://kaambolo-api.onrender.com`).
+
+**Frontend (Vercel)**: import the repo as its own Vercel project, but this
+time set the **Root Directory to `client`** (Vercel's own Vite preset works
+fine here, since `client/` has its own `vite.config.ts`) and add a build-time
+environment variable `VITE_API_BASE_URL` set to the Render URL from above
+(see `client/.env.example`). The frontend then calls that URL instead of
+assuming a same-origin backend.
+
+**The trade-off**: Render's free tier sleeps the service after 15 minutes
+idle, and the disk resets on the next deploy or cold wake -- persistence is
+better than Vercel's per-request model (survives many requests while the
+service is awake) but still not guaranteed long-term on the free plan.
+Attach a paid Render Disk at `/app/data`-equivalent for real durability, or
+use Docker.
 
 ## 12. Security note
 
