@@ -28,10 +28,26 @@ If you add an LLM key, extraction switches to the LLM automatically -- the
 rest of the pipeline (validation, confirmation, persistence, Ask your site)
 is identical either way.
 
-To try it with a key: copy `.env.example` to `.env`, fill in `LLM_API_KEY`
-(Anthropic key), and either run `docker compose --env-file .env up --build`
+To try it with a key: copy `.env.example` to `.env`, set `LLM_PROVIDER` and
+`LLM_API_KEY`, then either run `docker compose --env-file .env up --build`
 or export those variables before `docker compose up`. **Never commit a real
 `.env`** -- it's gitignored.
+
+### Free LLM options (no credit card needed)
+
+Three providers are implemented out of the box behind the same `LLMClient`
+interface -- pick one:
+
+| Provider (`LLM_PROVIDER`) | Cost | Get a key |
+|---|---|---|
+| `groq` (default once a key is set) | **Free** | https://console.groq.com/keys |
+| `gemini` | **Free** | https://aistudio.google.com/app/apikey |
+| `anthropic` | Paid | https://console.anthropic.com/ |
+
+Both Groq and Gemini have genuinely free tiers (sign up, generate a key, no
+card required) and are plenty for this app's small JSON-extraction prompts.
+Leave `LLM_MODEL` blank to use a sensible default per provider (see
+`server/src/llm/LLMClient.ts`).
 
 With no key set, the Record screen shows: *"AI key not set, using offline
 mode"* and everything still works -- this is the default, expected state
@@ -53,7 +69,7 @@ Record screen --text--> POST /api/extract
                         |                 |
                  (no LLM key)      (LLM key present)
                         v                 v
-               offlineExtractor    llmExtractor (Anthropic)
+               offlineExtractor    llmExtractor (Groq/Gemini/Anthropic)
                (rule-based,         -> raw JSON -> Zod schema
                 multilingual         validation -> falls back to
                 number/keyword       offlineExtractor on any
@@ -207,12 +223,28 @@ so better tools can be dropped in without touching the rest of the app:
   with a cloud STT/TTS SDK (e.g. a vendor's streaming recognizer) to replace
   the browser Web Speech API without touching `RecordScreen.tsx` or
   `ConfirmScreen.tsx` beyond construction.
-- **`LLMClient`** (`server/src/llm/LLMClient.ts`): implement `complete()`
-  for another provider (OpenAI, a local model, etc.) and wire it up in
-  `createLLMClient()` based on `LLM_PROVIDER`. `llmExtractor.ts` and the
-  Zod schema it validates against don't need to change.
+- **`LLMClient`** (`server/src/llm/LLMClient.ts`): three implementations
+  ship already (`AnthropicClient`, `GroqClient`, `GeminiClient`). Add another
+  provider (OpenAI, a locally-run model via Ollama, etc.) by implementing
+  `complete()` and wiring it up in `createLLMClient()` based on
+  `LLM_PROVIDER`. `llmExtractor.ts` and the Zod schema it validates against
+  don't need to change.
 
-## 10. Security note
+## 10. Design system
+
+The visual design (colors, typography, spacing, shapes) follows the Stitch
+export in `design/stitch-export/DESIGN.md` verbatim --
+Tailwind tokens in `client/tailwind.config.js` (the `kaam.*` color scale,
+`font-jakarta`/`font-inter`/`font-mono`) are copied from it directly rather
+than approximated. Notable choices from that spec: safety-helmet orange
+(`#F97316`) as the only "action" color outside save/alert states, emerald
+green reserved exclusively for Confirm/Save, crimson red reserved
+exclusively for the listening mic and open blockers, and a separate
+terminal-styled (`#0B0D10`, JetBrains Mono) treatment for the debug console
+so it reads as a diagnostic layer rather than part of the supervisor-facing
+app.
+
+## 11. Security note
 
 No secrets are required to run or demo KaamBolo. The only secret this app
 ever touches is an optional LLM API key, read from an environment variable

@@ -7,31 +7,32 @@ html, body, #root {
 }
 
 body {
-  background-color: #0c0a09;
-  background-image: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.08), transparent 60%);
-  color: #fafaf9;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #141311;
+  color: #f7f4ef;
+  font-family: Inter, "Noto Sans", sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, .font-jakarta {
+  font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
 }
 
 .btn-touch {
   min-height: 56px;
 }
 
+/* Elevated card surface, per DESIGN.md "Cards & Containers" */
 .card {
-  background: linear-gradient(180deg, rgba(41, 37, 36, 0.9), rgba(28, 25, 23, 0.9));
-  border: 1px solid rgba(120, 113, 108, 0.25);
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  background-color: #1e1c19;
+  border: 1px solid rgba(247, 244, 239, 0.08);
 }
 
-@keyframes mic-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-  70% { box-shadow: 0 0 0 28px rgba(239, 68, 68, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+/* Left accent bar for blocker/issue status cards */
+.card-alert {
+  border-left: 4px solid #ef4444;
 }
-
-.mic-listening {
-  animation: mic-pulse 1.6s ease-out infinite;
+.card-warning {
+  border-left: 4px solid #f59e0b;
 }
 
 @keyframes fade-up {
@@ -48,6 +49,6 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(217, 119, 6, 0.4);
+  background: rgba(249, 115, 22, 0.4);
   border-radius: 999px;
 }
