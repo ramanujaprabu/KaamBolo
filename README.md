@@ -4,7 +4,7 @@ A voice-first daily site reporting app for Indian construction supervisors,
 electricians, plumbers and small contractors. Speak (or type) a report in
 English, Hindi, Tamil, Telugu, or a mix -- KaamBolo turns it into a
 structured report, updates material inventory, tracks open issues, and
-answers spoken questions about past records with exact numbers.
+answers spoken questions about past records with exact numbers
 
 ## 1. One-command start
 
