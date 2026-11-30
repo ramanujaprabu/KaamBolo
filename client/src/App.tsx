@@ -3,6 +3,8 @@ import RecordScreen from "./components/RecordScreen";
 import ConfirmScreen from "./components/ConfirmScreen";
 import SiteRecords from "./components/SiteRecords";
 import DebugPanel from "./components/DebugPanel";
+import DesktopDashboard from "./components/DesktopDashboard";
+import { useIsDesktop } from "./hooks/useIsDesktop";
 import { WebSpeechProvider } from "./speech/SpeechProvider";
 import { WebSpeechTTSProvider } from "./speech/TTSProvider";
 import * as api from "./api";
@@ -11,6 +13,7 @@ import { DebugEntry, ExtractionResult, ExtractorName, Issue, InventoryItem, Repo
 type View = "record" | "confirm" | "site";
 
 export default function App() {
+  const isDesktop = useIsDesktop();
   const [view, setView] = useState<View>("record");
   const [language, setLanguage] = useState("en-IN");
   const [llmAvailable, setLlmAvailable] = useState(false);
@@ -105,6 +108,37 @@ export default function App() {
     logDebug({ stage: "query", label: question, data: result });
     setDemoQuestion(null);
     return result;
+  }
+
+  if (isDesktop) {
+    return (
+      <>
+        <DesktopDashboard
+          language={language}
+          onLanguageChange={setLanguage}
+          onSubmit={handleSubmitText}
+          speechProvider={speechProvider}
+          ttsProvider={ttsProvider}
+          llmAvailable={llmAvailable}
+          error={error}
+          draft={draft}
+          rawTranscript={rawTranscript}
+          extractorUsed={extractorUsed}
+          flags={flags}
+          saving={saving}
+          onCorrect={handleCorrect}
+          onConfirmSave={handleConfirmSave}
+          onRedo={handleRedo}
+          reports={reports}
+          inventory={inventory}
+          issues={issues}
+          onAsk={handleAsk}
+          onCloseIssue={handleCloseIssue}
+          demoQuestion={demoQuestion}
+        />
+        <DebugPanel entries={debugLog} />
+      </>
+    );
   }
 
   return (
