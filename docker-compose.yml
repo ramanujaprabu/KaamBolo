@@ -1,0 +1,18 @@
+services:
+  kaambolo:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATA_DIR=/app/data
+      # Optional: set these (or use a real .env, never committed) to enable
+      # LLM-assisted extraction. Left blank, KaamBolo runs fully offline.
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+    volumes:
+      - kaambolo-data:/app/data
+
+volumes:
+  kaambolo-data:
