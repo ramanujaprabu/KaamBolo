@@ -6,4 +6,5 @@ build/
 .env
 *.log
 server/data/
+.vercel
 .DS_Store

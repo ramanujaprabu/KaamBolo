@@ -124,9 +124,14 @@ satisfies the same read/write methods; nothing else changes.
 ```
 server/   Node + TypeScript + Express. Pipeline, validation, repository,
           Ask-your-site, LLM client, seed data, tests, eval script.
+          server/src/app.ts builds the Express app; server/src/index.ts
+          just calls app.listen() for Docker/local use.
 client/   React + TypeScript + Vite + Tailwind. Record / Confirm / Site
           records screens, SpeechProvider / TTSProvider, debug panel.
-Dockerfile, docker-compose.yml   Single-container build & run.
+api/      Vercel serverless entrypoint only -- mounts the same
+          server/src/app.ts. Unused by Docker/local dev.
+Dockerfile, docker-compose.yml   Single-container build & run (primary path).
+vercel.json, package.json (root)   Vercel deployment config (see section 11).
 ```
 
 ## 5. The pipeline, in code
@@ -232,19 +237,53 @@ so better tools can be dropped in without touching the rest of the app:
 
 ## 10. Design system
 
-The visual design (colors, typography, spacing, shapes) follows the Stitch
-export in `design/stitch-export/DESIGN.md` verbatim --
-Tailwind tokens in `client/tailwind.config.js` (the `kaam.*` color scale,
-`font-jakarta`/`font-inter`/`font-mono`) are copied from it directly rather
-than approximated. Notable choices from that spec: safety-helmet orange
-(`#F97316`) as the only "action" color outside save/alert states, emerald
-green reserved exclusively for Confirm/Save, crimson red reserved
-exclusively for the listening mic and open blockers, and a separate
-terminal-styled (`#0B0D10`, JetBrains Mono) treatment for the debug console
-so it reads as a diagnostic layer rather than part of the supervisor-facing
-app.
+The app uses a dark, glassmorphic UI built on Tailwind tokens defined in
+`client/tailwind.config.js` (the `kaam.*` color scale, plus
+`font-jakarta`/`font-inter`/`font-mono`). It originated from the Stitch
+export in `design/stitch-export/DESIGN.md` (typography, spacing, shape
+language) but the color palette has since been revised to a single indigo
+accent (`#6366F1`, with an analogous violet for Confirm/Save) rather than
+the export's original orange/green, specifically to avoid mixing multiple
+unrelated accent colors. Panels are real frosted glass
+(`backdrop-filter: blur() saturate()` over translucent fills, with a few
+soft blurred color fields fixed behind the page so there's something for
+the glass to blur), icons are a small custom inline-SVG set
+(`client/src/components/icons.tsx`, no emoji anywhere in the UI), and the
+debug console keeps its own separate terminal styling (`#0B0D10`,
+JetBrains Mono) so it reads as a diagnostic layer rather than part of the
+supervisor-facing app.
 
-## 11. Security note
+## 11. Deploy to Vercel (optional -- for a shareable public demo link)
+
+Docker is the primary, fully-persistent way to run KaamBolo (see section 1).
+Vercel is also supported for a quick public link to show someone, with one
+important trade-off explained below.
+
+**Steps**: push this repo to GitHub (already done if you're reading this on
+GitHub), then on vercel.com choose "Add New Project" -> import the repo.
+Vercel auto-detects the config in `vercel.json` -- no changes needed. Add
+`LLM_PROVIDER` / `LLM_API_KEY` as environment variables in the Vercel
+project settings if you want AI-assisted extraction there too (same free
+Groq/Gemini options as section 2); leave them unset for offline mode.
+
+**How it's wired**: `vercel.json` builds `client/` as static output and
+deploys `api/[...path].ts` as a serverless function that mounts the same
+Express app used by Docker (`server/src/app.ts`, shared by both entrypoints
+so there's exactly one copy of the routing/pipeline logic).
+
+**The trade-off**: Vercel serverless functions have an ephemeral,
+effectively read-only filesystem (writes are only allowed under `/tmp`,
+and `/tmp` is wiped whenever the function's container recycles, which
+happens unpredictably -- after idle periods, during scaling, etc). KaamBolo's
+JSON-file store still works there, so a demo session (a run of reports,
+corrections, and queries back-to-back) behaves normally, but **data is not
+guaranteed to persist** across a cold start the way it does with the Docker
+named volume. If you need durable storage on Vercel, swap `JsonRepository`
+for a hosted store (Vercel KV/Postgres, etc.) behind the same `Repository`
+methods -- nothing else in the app would need to change. For anything where
+persistence matters, use Docker.
+
+## 12. Security note
 
 No secrets are required to run or demo KaamBolo. The only secret this app
 ever touches is an optional LLM API key, read from an environment variable

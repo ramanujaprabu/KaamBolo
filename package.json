@@ -1,0 +1,22 @@
+{
+  "name": "kaambolo",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "20.x"
+  },
+  "description": "Root package.json for Vercel deployment only -- Vercel installs from here so the /api serverless function (which imports server/src/app.ts) can resolve its dependencies. Docker and local dev use client/package.json and server/package.json directly; this file is not used by either.",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "zod": "^3.23.8",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/node": "^20.14.9",
+    "@types/uuid": "^9.0.8",
+    "typescript": "^5.5.3"
+  }
+}
